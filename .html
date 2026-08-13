@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>IdeaLab</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial;text-align:center;
+ color:#40344f;background:blanchedalmond
+}
+header{
+ padding:20px;background:white;
+ display:flex;justify-content:space-between;
+ box-shadow:0 3px 15px #aaa5
+}
+
+.logo{color:darkgreen;font-size:24px;font-weight:bold}
+nav a{margin:15px;text-decoration:none;color:#555}
+
+.hero{
+ padding:80px 20px;
+ background:linear-gradient(135deg,#f79dc3,#bdb3eb,#c1f0ea)
+}
+h1{font-size:50px;color:darkred}
+input{
+ padding:15px;width:60%;border:0;border-radius:12px;
+ box-shadow:0 3px 15px #9995
+}
+button{
+ padding:13px 25px;margin:15px;border:0;
+ border-radius:25px;background:orange;
+ color:white;font-weight:bold;cursor:pointer
+}
+
+#result{
+ display:none;max-width:600px;margin:35px auto;
+ padding:25px;background:rgb(225, 136, 136);border-radius:20px;
+ box-shadow:0 5px 25px #9994
+}
+#result h2{color:black}
+.box{
+ margin:10px;padding:12px;border-radius:12px;
+ background:peachpuff
+}
+footer{
+ padding:20px;background:#4f3441;color:whitesmoke
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">💡 IdeaLab</div>
+<nav>
+<a href="#">Home</a>
+<a href="#lab">Idea Lab</a>
+</nav>
+</header>
+
+<section class="hero" id="lab">
+
+<h1>IdeaLab ✨</h1>
+
+<p>Turn your simple idea into a project concept.</p>
+
+<input id="idea" placeholder="Enter your idea...">
+
+<br>
+
+<button onclick="build()">🚀 Build Idea</button>
+
+</section>
+
+<div id="result">
+
+<h2 id="title"></h2>
+
+<div class="box">
+<b>🎯 Problem</b>
+<p id="problem"></p>
+</div>
+
+<div class="box">
+<b>💡 Solution</b>
+<p id="solution"></p>
+</div>
+
+<div class="box">
+<b>🛠️ Technology</b>
+<p id="tech"></p>
+</div>
+
+<div class="box">
+<b>📊 Difficulty</b>
+<p id="level"></p>
+</div>
+
+</div>
+
+<footer>
+IdeaLab © 2026 | Imagine • Create • Inspire
+</footer>
+
+<script>
+
+function build(){
+
+let x=document.getElementById("idea").value.trim();
+
+if(!x){
+alert("Enter an idea 💡");
+return;
+}
+
+let d={
+garden:["Plants are difficult to monitor.","Monitor plants automatically.","IoT + Sensors","Intermediate"],
+travel:["Trip planning takes time.","Create a smart travel planner.","HTML + JS + API","Intermediate"],
+music:["Finding suitable music is difficult.","Recommend music by mood.","Web + AI","Intermediate"],
+pet:["Pet care reminders can be missed.","Create a pet-care assistant.","Web + Database","Beginner"],
+book:["Finding suitable books takes time.","Recommend books by interests.","Web + AI","Intermediate"]
+};
+
+let key=Object.keys(d).find(k=>x.toLowerCase().includes(k));
+
+let a=d[key]||[
+"Many real-world problems need better solutions.",
+"Build a digital solution using the given idea.",
+"HTML + CSS + JavaScript",
+"Beginner / Intermediate"
+];
+
+document.getElementById("title").innerText="🚀 "+x+" Project";
+document.getElementById("problem").innerText=a[0];
+document.getElementById("solution").innerText=a[1];
+document.getElementById("tech").innerText=a[2];
+document.getElementById("level").innerText=a[3];
+
+document.getElementById("result").style.display="block";
+
+}
+
+</script>
+
+</body>
+</html>
